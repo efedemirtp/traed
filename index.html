@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRAED: the daily NBA trade puzzle</title>
+<meta name="description" content="One real NBA trade a day. One player is missing. Six guesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bug">
+  <div class="bug-left">
+    <span class="live"><i></i>Live</span>
+    <span class="logo">TRAED</span>
+  </div>
+  <div class="bug-right">
+    <button class="icon" id="statsBtn" aria-label="Your stats">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="10" width="4" height="8"/><rect x="8" y="5" width="4" height="13"/><rect x="14" y="2" width="4" height="16"/></svg>
+    </button>
+    <button class="icon" id="helpBtn" aria-label="How to play">?</button>
+  </div>
+</header>
+
+<div class="alert" aria-hidden="true">
+  <span class="alert-tag">Breaking</span>
+  <span class="alert-text" id="alertText">Trade alert</span>
+</div>
+
+<main>
+  <div class="meta"><span class="no" id="puzzleNo">#1</span><span class="diff" id="badge">Easy</span></div>
+  <section class="deal" id="trade" aria-label="The trade"></section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <section class="desk" id="guessArea">
+    <div class="desk-head">
+      <label for="guess">Name the missing player</label>
+      <div class="reports" id="pips" aria-label="Guesses left"></div>
+    </div>
+    <div class="inputWrap">
+      <input id="guess" type="text" placeholder="Start typing a name…" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <ul id="suggest" class="suggest" role="listbox"></ul>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+
+  <button id="resultBtn" class="cta hidden">See the full story</button>
+
+  <section class="story" aria-label="Hints">
+    <h2 class="story-head">Developing story</h2>
+    <ol class="feed" id="hints"></ol>
+  </section>
+
+  <section class="ruled" aria-label="Your guesses">
+    <h2 class="story-head">Ruled out</h2>
+    <ul class="ruled-list" id="history"></ul>
+  </section>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<dialog id="endDlg" class="lower">
+  <div class="lower-tag" id="endTag">Official</div>
+  <p class="lower-kicker" id="endKicker"></p>
+  <h2 class="lower-name" id="endAnswer"></h2>
+  <p class="lower-sub" id="endSub"></p>
+  <div class="grid" id="endGrid"></div>
+  <button id="shareBtn" class="cta">Share result</button>
+  <div class="statsRow" id="statsRow"></div>
+  <p class="foot">Next trade breaks in <strong id="countdown">--:--:--</strong></p>
+  <p class="foot"><a id="endSource" target="_blank" rel="noopener">Read the original report</a></p>
+  <button class="ghost" data-close>Back to the board</button>
+</dialog>
+
+<dialog id="helpDlg" class="lower">
+  <div class="lower-tag">How to play</div>
+  <h2 class="lower-name small">One trade. One missing player.</h2>
+  <p>Every day TRAED breaks a real NBA trade with one name blacked out. You get six guesses to find him.</p>
+  <p>Each wrong guess brings a new update to the story: the year of the deal, his position, a career note, and finally his initials.</p>
+  <p>Most days are Medium. About once a week there's an Easy one and a Hard one. A new trade breaks every day at 00:00 UTC.</p>
+  <button class="cta" data-close>Start reporting</button>
+</dialog>
+
+<dialog id="statsDlg" class="lower">
+  <div class="lower-tag">Your record</div>
+  <div class="statsRow" id="statsRow2"></div>
+  <button class="ghost" data-close>Close</button>
+</dialog>
+
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>
